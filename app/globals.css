@@ -191,3 +191,57 @@ h2 { margin-bottom: 0; font-size: clamp(34px, 4.3vw, 54px); letter-spacing: -.06
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+
+.booking-page, .thanks-page { min-height: 100vh; }
+.booking-header { border-bottom-color: #ffffff12; }
+.booking-header .text-link { color: var(--muted); }
+.booking-shell { width: min(760px, calc(100% - 40px)); margin: 0 auto; padding: 76px 0 90px; }
+.booking-intro { margin-bottom: 48px; }
+.booking-intro h1 { margin-bottom: 17px; font-size: clamp(52px, 8vw, 78px); }
+.booking-intro > p:last-child { max-width: 420px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
+.booking-form { padding: clamp(22px, 5vw, 42px); border: 1px solid #ffffff14; background: var(--surface); }
+.form-section + .form-section { margin-top: 47px; padding-top: 39px; border-top: 1px solid #ffffff1a; }
+.form-section-heading { display: flex; gap: 16px; margin-bottom: 29px; }
+.form-section-heading > span { padding-top: 5px; color: var(--gold); font: 11px var(--font-heading); }
+.form-section-heading h2 { margin: 0 0 7px; font-size: 22px; letter-spacing: -.04em; }
+.form-section-heading p { max-width: 480px; margin: 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
+.form-field { display: grid; gap: 9px; margin: 0 0 23px; }
+.form-field > label, .form-field legend { color: #e5e0db; font-size: 11px; font-weight: 600; }
+.form-field > label > span { color: var(--gold); }
+.form-field input:not([type="checkbox"]), .form-field select, .form-field textarea { width: 100%; min-height: 48px; padding: 13px 14px; border: 1px solid #ffffff22; border-radius: 0; outline: none; color: var(--text); background: #101015; font: 12px var(--font-body); }
+.form-field textarea { min-height: unset; resize: vertical; line-height: 1.6; }
+.form-field input::placeholder, .form-field textarea::placeholder { color: #736e73; }
+.form-field select { color: #aaa4a6; }
+.form-field select:valid { color: var(--text); }
+.form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color: var(--gold); }
+.form-field [aria-invalid="true"] { border-color: #ff6b70 !important; }
+.field-hint { color: #a49da0; font-size: 10px; }
+.field-error { color: #ff8589; font-size: 10px; }
+.form-options { min-width: 0; padding: 0; border: 0; }
+.form-options legend { margin-bottom: 11px; }
+.check-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.check-option { position: relative; display: flex; min-height: 43px; align-items: center; gap: 10px; padding: 0 12px; border: 1px solid #ffffff1d; color: #d3ced0; background: #101015; cursor: pointer; font-size: 10px !important; font-weight: 400 !important; }
+.check-option input { width: 15px; height: 15px; margin: 0; accent-color: var(--gold); }
+.form-submit-area { display: grid; gap: 15px; padding-top: 25px; border-top: 1px solid #ffffff1a; }
+.form-submit-area > p { max-width: 430px; margin: 0; color: #c1bbbd; font-size: 11px; line-height: 1.7; }
+.form-submit-area .button { width: 100%; border: 0; cursor: pointer; font-family: var(--font-body); }
+.required-note { color: var(--muted); font-size: 9px; }
+.booking-footer { padding: 0 20px 25px; color: #777176; text-align: center; font-size: 9px; letter-spacing: .12em; }
+.booking-footer span { margin-inline: 5px; color: var(--gold); }
+.thanks-page { display: flex; flex-direction: column; }
+.thanks-card { width: min(570px, calc(100% - 40px)); margin: auto; padding: 80px 20px 100px; text-align: center; }
+.thanks-mark { display: grid; width: 54px; height: 54px; place-items: center; margin: 0 auto 27px; border: 1px solid #d4af3780; border-radius: 50%; color: var(--gold); font-size: 23px; }
+.thanks-card .eyebrow { margin-bottom: 14px; }
+.thanks-card h1 { margin-bottom: 18px; font-size: clamp(43px, 7vw, 65px); }
+.thanks-message { max-width: 400px; margin: 0 auto 30px; color: #b9b5b6; font-size: 13px; line-height: 1.8; }
+
+@media (max-width: 700px) {
+  .booking-header { width: calc(100% - 40px); }
+  .booking-shell { padding-top: 53px; }
+  .booking-intro { margin-bottom: 34px; }
+  .booking-form { padding: 22px 17px; }
+  .form-section + .form-section { margin-top: 35px; padding-top: 30px; }
+  .form-section-heading { gap: 12px; margin-bottom: 24px; }
+  .check-grid { gap: 7px; }
+  .check-option { padding-inline: 9px; }
+}

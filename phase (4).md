@@ -227,11 +227,11 @@ Capstone, Card 37 (DJ & MC Services). Client: Mr Ofure Egharevba (DJ Ofu), Uselu
 
 **Event gallery images**
 - Use the pictures the user approves for the website
-- Disclose stock or AI-generated images in the gallery introduction; don't claim that they document a real Vibes performance
-- Convert copies to WebP under about 300 KB each and put them in `public/images/events/`; leave originals unchanged
-- Show images in the responsive Past events grid with lazy loading and concise captions
+- Convert copies to WebP under about 300 KB each; leave originals unchanged
+- Introduce Mr Ofure in a dedicated section after the hero, then show his event photos in the responsive Past events grid
+- Use lazy loading and concise, accurate captions. Do not place explanatory notes or labels over the photos
 - Videos of real events: link to YouTube or Instagram, do not upload them to the project
-- Current approved set: three Pexels stock photos and two Gemini-generated illustrations, integrated in Past events with a source note in the gallery introduction
+- The two user-provided photos of Mr Ofure are integrated in the introduction and Past events gallery
 - More real event photos can be added later by repeating the Step 1B prompt and pushing to GitHub
 
 **Prompts:** see Step 1B in `codex-prompts.md`.
@@ -246,7 +246,7 @@ Change `[ ]` to `[x]` when a step is finished and tested.
 
 - [ ] Step 0: AGENTS.md added to the project folder
 - [x] Step 1: Project setup and landing page
-- [x] Step 1B: User-approved images added to Past events with source labels
+- [x] Step 1B: User-approved photos added to the introduction and Past events gallery
 - [x] Step 2: Booking form with music section
 - [x] Step 3: Supabase saving requests, URGENT flag
 - [ ] Step 4: Private page for Mr Ofure (login, list, details, status)

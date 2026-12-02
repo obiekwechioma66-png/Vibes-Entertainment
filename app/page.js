@@ -48,29 +48,9 @@ function ServiceIcon({ number }) {
 
 const eventImages = [
   {
-    file: "dancefloor-reference.webp",
-    title: "Live dancefloor",
-    alt: "Crowd enjoying a dancefloor beneath bright stage lights.",
-  },
-  {
-    file: "wedding-reference.webp",
-    title: "Wedding celebration",
-    alt: "Newly married couple sharing a moment during their wedding celebration.",
-  },
-  {
-    file: "party-reference.webp",
-    title: "Party celebration",
-    alt: "Guests celebrating together at a lively party.",
-  },
-  {
-    file: "dj-concept-ai.webp",
-    title: "DJ set concept",
-    alt: "AI-generated illustration of a DJ performing at a club.",
-  },
-  {
-    file: "mc-concept-ai.webp",
-    title: "MC concept",
-    alt: "AI-generated illustration of an event host speaking on stage.",
+    file: "mr-ofure-dj.webp",
+    title: "Mr Ofure at the decks",
+    alt: "Mr Ofure with his DJ controller.",
   },
 ];
 
@@ -105,6 +85,7 @@ export default function Home() {
           <span>VIBES <b>ENTERTAINMENT</b></span>
         </a>
         <nav className="desktop-nav" aria-label="Main navigation">
+          <a href="#about">Meet Mr Ofure</a>
           <a href="#services">Services</a>
           <a href="#events">Past events</a>
           <a href="#faq">FAQs</a>
@@ -135,6 +116,26 @@ export default function Home() {
         <div className="ticker-track"><span>GOOD TIMES, WELL PLAYED</span><b><Disc3 size={17} aria-hidden="true" /></b><span>DJ · MC · SOUND</span><b><Disc3 size={17} aria-hidden="true" /></b><span>MADE FOR YOUR MOMENT</span><b><Disc3 size={17} aria-hidden="true" /></b><span>GOOD TIMES, WELL PLAYED</span><b><Disc3 size={17} aria-hidden="true" /></b><span>DJ · MC · SOUND</span></div>
       </div>
 
+      <section className="section-shell about-section" id="about">
+        <div className="about-copy">
+          <p className="eyebrow">THE PERSON BEHIND THE MUSIC</p>
+          <h2>Meet <em>Mr Ofure.</em></h2>
+          <p>Mr Ofure Egharevba, known as DJ Ofu, brings DJ and MC services to weddings, birthdays and parties in Uselu, Benin City.</p>
+          <a className="button button-outline" href="/book">Request a booking <ArrowUpRight size={18} aria-hidden="true" /></a>
+        </div>
+        <figure className="about-photo">
+          <Image
+            src="/images/mr-ofure-portrait.webp"
+            alt="Portrait of Mr Ofure."
+            width={1324}
+            height={1800}
+            loading="lazy"
+            sizes="(max-width: 700px) 82vw, 38vw"
+          />
+          <figcaption>Mr Ofure Egharevba <span>DJ Ofu</span></figcaption>
+        </figure>
+      </section>
+
       <section className="section-shell section-block" id="services">
         <div className="section-heading">
           <div><p className="eyebrow">THE GOOD STUFF</p><h2>Set the <em>right tone.</em></h2></div>
@@ -163,7 +164,7 @@ export default function Home() {
         <div className="section-shell section-block">
           <div className="section-heading events-heading">
             <div><p className="eyebrow">CELEBRATIONS, IN FULL COLOUR</p><h2>Past <em>events.</em></h2></div>
-            <p>A gallery of images approved for Vibes Entertainment, including stock photos and AI-generated concepts.</p>
+            <p>Mr Ofure at work, bringing music and hosting to your celebration.</p>
           </div>
           <EventGallery />
         </div>

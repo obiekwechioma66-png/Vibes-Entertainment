@@ -245,14 +245,14 @@ Capstone, Card 37 (DJ & MC Services). Client: Mr Ofure Egharevba (DJ Ofu), Uselu
 Change `[ ]` to `[x]` when a step is finished and tested.
 
 - [ ] Step 0: AGENTS.md added to the project folder
-- [ ] Step 1: Project setup and landing page
+- [x] Step 1: Project setup and landing page
 - [ ] Step 1B: Mr Ofure's photos added to Past events
-- [ ] Step 2: Booking form with music section
+- [x] Step 2: Booking form with music section
 - [x] Step 3: Supabase saving requests, URGENT flag
 - [ ] Step 4: Private page for Mr Ofure (login, list, details, status)
 - [x] Step 5: 3D gold record in the hero
 - [ ] Step 6: Vibes Assistant chatbot
-- [ ] Step 7: GitHub and Vercel, website online
+- [x] Step 7: GitHub and Vercel, website online
 - [ ] Final checks passed
 
 ---
@@ -267,5 +267,5 @@ Change `[ ]` to `[x]` when a step is finished and tested.
 | 4. Design | Done (approved) |
 | 5. Build the website | In progress |
 | 6. Build the chatbot | Not started |
-| 7. Put it online | Not started |
+| 7. Put it online | Done |
 | 8. Test and present | Not started |

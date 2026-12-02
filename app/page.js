@@ -120,7 +120,7 @@ export default function Home() {
         <div className="about-copy">
           <p className="eyebrow">THE PERSON BEHIND THE MUSIC</p>
           <h2>Meet <em>Mr Ofure.</em></h2>
-          <p>Mr Ofure Egharevba, known as DJ Ofu, brings DJ and MC services to weddings, birthdays and parties in Uselu, Benin City.</p>
+          <p>Based in Uselu, Benin City, Mr Ofure Egharevba—known as DJ Ofu—brings DJ and MC services to weddings, birthdays and parties. Clients can request music, hosting, or both together to suit their celebration.</p>
           <a className="button button-outline" href="/book">Request a booking <ArrowUpRight size={18} aria-hidden="true" /></a>
         </div>
         <figure className="about-photo">

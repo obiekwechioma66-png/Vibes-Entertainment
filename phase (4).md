@@ -225,14 +225,14 @@ Capstone, Card 37 (DJ & MC Services). Client: Mr Ofure Egharevba (DJ Ofu), Uselu
 
 ## Photos plan
 
-**Photos of Mr Ofure's work**
-- Choose 8 to 12 clear photos, with Mr Ofure's permission
-- Convert to WebP at squoosh.app, under about 300 KB each
-- Name them in small letters with no spaces (`wedding-1.webp`) and put them in `public/images/events/`
-- Show them in the Past events grid with captions (Wedding, Birthday, Party), lazy loaded
+**Event gallery images**
+- Use the pictures the user approves for the website
+- Keep source captions visible for stock or AI-generated images; don't claim that they document a real Vibes performance
+- Convert copies to WebP under about 300 KB each and put them in `public/images/events/`; leave originals unchanged
+- Show images in the responsive Past events grid with lazy loading and concise captions
 - Videos of real events: link to YouTube or Instagram, do not upload them to the project
-- Photos can be added later: add the files, repeat the Step 1B prompt, push to GitHub
-- Current `pictures/` contents were reviewed: three Pexels stock images and two Gemini-generated illustrations. They are integrated as explicitly labelled visual references, not as proof of Vibes Entertainment events. Step 1B remains open until approved real event photos are supplied.
+- Current approved set: three Pexels stock photos and two Gemini-generated illustrations, all integrated in Past events with source labels
+- More real event photos can be added later by repeating the Step 1B prompt and pushing to GitHub
 
 **Prompts:** see Step 1B in `codex-prompts.md`.
 
@@ -246,7 +246,7 @@ Change `[ ]` to `[x]` when a step is finished and tested.
 
 - [ ] Step 0: AGENTS.md added to the project folder
 - [x] Step 1: Project setup and landing page
-- [ ] Step 1B: Mr Ofure's photos added to Past events
+- [x] Step 1B: User-approved images added to Past events with source labels
 - [x] Step 2: Booking form with music section
 - [x] Step 3: Supabase saving requests, URGENT flag
 - [ ] Step 4: Private page for Mr Ofure (login, list, details, status)

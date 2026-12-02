@@ -112,7 +112,7 @@ export default function Home() {
         </a>
         <nav className="desktop-nav" aria-label="Main navigation">
           <a href="#services">Services</a>
-          <a href="#events">Event inspiration</a>
+          <a href="#events">Past events</a>
           <a href="#faq">FAQs</a>
         </nav>
         <a className="button button-small button-outline" href="/book">
@@ -168,8 +168,8 @@ export default function Home() {
       <section className="events-section" id="events">
         <div className="section-shell section-block">
           <div className="section-heading events-heading">
-            <div><p className="eyebrow">VISUAL REFERENCES</p><h2>Imagine the <em>moment.</em></h2></div>
-            <p>Stock photos and AI concepts for inspiration, clearly labelled and not presented as Vibes event photos.</p>
+            <div><p className="eyebrow">CELEBRATIONS, IN FULL COLOUR</p><h2>Past <em>events.</em></h2></div>
+            <p>A gallery of images approved for Vibes Entertainment. Stock photos and AI-generated concepts are identified in their captions.</p>
           </div>
           <EventGallery />
         </div>

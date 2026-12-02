@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import Image from "next/image";
+import HeroRecord from "./hero-record";
 
 const services = [
   {
@@ -51,25 +52,6 @@ function getEventImages() {
   } catch {
     return [];
   }
-}
-
-function VinylRecord() {
-  return (
-    <div className="vinyl-wrap" aria-label="Illustration of a gold vinyl record" role="img">
-      <div className="vinyl-shadow" />
-      <div className="vinyl-record">
-        <div className="vinyl-groove groove-one" />
-        <div className="vinyl-groove groove-two" />
-        <div className="vinyl-groove groove-three" />
-        <div className="vinyl-groove groove-four" />
-        <div className="vinyl-label"><span>V</span></div>
-        <div className="vinyl-hole" />
-      </div>
-      <span className="vinyl-spark spark-one">✳</span>
-      <span className="vinyl-spark spark-two">✳</span>
-      <span className="vinyl-caption">SOUNDTRACK YOUR MOMENT</span>
-    </div>
-  );
 }
 
 function EventGallery() {
@@ -133,7 +115,7 @@ export default function Home() {
           </div>
           <p className="hero-location"><span className="location-dot" /> Uselu, Benin City</p>
         </div>
-        <div className="hero-art"><VinylRecord /></div>
+        <div className="hero-art"><HeroRecord /></div>
         <div className="hero-index" aria-hidden="true">V.E. / 001</div>
       </section>
 

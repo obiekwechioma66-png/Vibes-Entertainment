@@ -48,7 +48,32 @@ function ServiceIcon({ number }) {
 
 const eventImages = [
   {
-    file: "mr-ofure-dj.webp",
+    src: "/images/events/dancefloor-reference.webp",
+    title: "Dancefloor",
+    alt: "A lively dancefloor under stage lights.",
+  },
+  {
+    src: "/images/events/wedding-reference.webp",
+    title: "Wedding",
+    alt: "A couple celebrating at their wedding.",
+  },
+  {
+    src: "/images/events/party-reference.webp",
+    title: "Party",
+    alt: "Guests celebrating together at a party.",
+  },
+  {
+    src: "/images/events/dj-concept-ai.webp",
+    title: "DJ",
+    alt: "Mr Ofure at a DJ booth.",
+  },
+  {
+    src: "/images/events/mc-concept-ai.webp",
+    title: "MC",
+    alt: "Mr Ofure hosting an event.",
+  },
+  {
+    src: "/images/mr-ofure-dj.webp",
     title: "Mr Ofure at the decks",
     alt: "Mr Ofure with his DJ controller.",
   },
@@ -60,7 +85,7 @@ function EventGallery() {
       {eventImages.map((image) => (
         <figure className="event-photo" key={image.file}>
           <Image
-            src={`/images/events/${image.file}`}
+            src={image.src}
             alt={image.alt}
             width={1400}
             height={1000}

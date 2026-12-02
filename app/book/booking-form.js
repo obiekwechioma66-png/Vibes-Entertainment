@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
+import { getSupabaseClient } from "../../lib/supabase";
 
 const requiredFields = [
   ["fullName", "Please enter your full name."],
@@ -15,8 +16,10 @@ const musicStyles = ["Afrobeats", "Highlife", "Gospel", "Amapiano", "Old school"
 
 export default function BookingForm() {
   const [errors, setErrors] = useState({});
+  const [submitError, setSubmitError] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
     const nextErrors = {};
@@ -26,8 +29,50 @@ export default function BookingForm() {
     }
 
     setErrors(nextErrors);
-    if (Object.keys(nextErrors).length === 0) {
+    setSubmitError("");
+    if (Object.keys(nextErrors).length > 0) return;
+
+    const supabase = getSupabaseClient();
+    if (!supabase) {
+      setSubmitError("The booking form is not connected yet. Please try again later.");
+      return;
+    }
+
+    setIsSubmitting(true);
+    const eventDate = String(formData.get("eventDate") ?? "");
+    const lagosToday = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Africa/Lagos",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).format(new Date());
+    const daysUntilEvent = Math.floor(
+      (Date.parse(`${eventDate}T00:00:00Z`) - Date.parse(`${lagosToday}T00:00:00Z`)) / 86_400_000,
+    );
+
+    try {
+      const { error } = await supabase.from("booking_requests").insert({
+        full_name: String(formData.get("fullName") ?? "").trim(),
+        phone: String(formData.get("phone") ?? "").trim(),
+        event_type: String(formData.get("eventType") ?? ""),
+        event_date: eventDate,
+        event_place: String(formData.get("eventPlace") ?? "").trim(),
+        needs: formData.getAll("needs").map(String),
+        notes: String(formData.get("notes") ?? "").trim(),
+        entrance_song: String(formData.get("entranceSong") ?? "").trim(),
+        first_dance: String(formData.get("firstDance") ?? "").trim(),
+        must_play: String(formData.get("mustPlay") ?? "").trim(),
+        do_not_play: String(formData.get("doNotPlay") ?? "").trim(),
+        music_styles: formData.getAll("musicStyles").map(String),
+        is_urgent: daysUntilEvent < 7,
+      });
+
+      if (error) throw error;
       window.location.assign("/book/thanks");
+    } catch {
+      setSubmitError("We couldn’t send your request. Please try again in a little while.");
+    } finally {
+      setIsSubmitting(false);
     }
   }
 
@@ -145,7 +190,10 @@ export default function BookingForm() {
 
       <div className="form-submit-area">
         <p>Your date is only confirmed by Mr Ofure after the deposit is paid.</p>
-        <button className="button button-gold" type="submit">Send request <ArrowUpRight size={18} aria-hidden="true" /></button>
+        {submitError && <p className="submit-error" role="alert">{submitError}</p>}
+        <button className="button button-gold" type="submit" disabled={isSubmitting}>
+          {isSubmitting ? "Sending…" : "Send request"} <ArrowUpRight size={18} aria-hidden="true" />
+        </button>
         <span className="required-note">* Required fields</span>
       </div>
     </form>

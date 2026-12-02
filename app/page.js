@@ -50,31 +50,26 @@ const eventImages = [
   {
     file: "dancefloor-reference.webp",
     title: "Live dancefloor",
-    source: "Stock reference",
     alt: "Crowd enjoying a dancefloor beneath bright stage lights.",
   },
   {
     file: "wedding-reference.webp",
     title: "Wedding celebration",
-    source: "Stock reference",
     alt: "Newly married couple sharing a moment during their wedding celebration.",
   },
   {
     file: "party-reference.webp",
     title: "Party celebration",
-    source: "Stock reference",
     alt: "Guests celebrating together at a lively party.",
   },
   {
     file: "dj-concept-ai.webp",
     title: "DJ set concept",
-    source: "AI-generated illustration",
     alt: "AI-generated illustration of a DJ performing at a club.",
   },
   {
     file: "mc-concept-ai.webp",
     title: "MC concept",
-    source: "AI-generated illustration",
     alt: "AI-generated illustration of an event host speaking on stage.",
   },
 ];
@@ -94,7 +89,6 @@ function EventGallery() {
           />
           <figcaption>
             <strong>{image.title}</strong>
-            <span>{image.source}</span>
           </figcaption>
         </figure>
       ))}
@@ -169,7 +163,7 @@ export default function Home() {
         <div className="section-shell section-block">
           <div className="section-heading events-heading">
             <div><p className="eyebrow">CELEBRATIONS, IN FULL COLOUR</p><h2>Past <em>events.</em></h2></div>
-            <p>A gallery of images approved for Vibes Entertainment. Stock photos and AI-generated concepts are identified in their captions.</p>
+            <p>A gallery of images approved for Vibes Entertainment, including stock photos and AI-generated concepts.</p>
           </div>
           <EventGallery />
         </div>

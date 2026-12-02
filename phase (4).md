@@ -227,11 +227,11 @@ Capstone, Card 37 (DJ & MC Services). Client: Mr Ofure Egharevba (DJ Ofu), Uselu
 
 **Event gallery images**
 - Use the pictures the user approves for the website
-- Keep source captions visible for stock or AI-generated images; don't claim that they document a real Vibes performance
+- Disclose stock or AI-generated images in the gallery introduction; don't claim that they document a real Vibes performance
 - Convert copies to WebP under about 300 KB each and put them in `public/images/events/`; leave originals unchanged
 - Show images in the responsive Past events grid with lazy loading and concise captions
 - Videos of real events: link to YouTube or Instagram, do not upload them to the project
-- Current approved set: three Pexels stock photos and two Gemini-generated illustrations, all integrated in Past events with source labels
+- Current approved set: three Pexels stock photos and two Gemini-generated illustrations, integrated in Past events with a source note in the gallery introduction
 - More real event photos can be added later by repeating the Step 1B prompt and pushing to GitHub
 
 **Prompts:** see Step 1B in `codex-prompts.md`.

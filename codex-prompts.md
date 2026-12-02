@@ -46,7 +46,7 @@ Make it responsive: on phones the hero stacks and the record sits below the text
 
 ## Step 1B: Integrate event images (after Step 1 works)
 
-First inspect every image and identify whether it is an approved real photo of Mr Ofure's work, a stock photo, or AI-generated. Use the image set the user explicitly approves. Keep stock and AI-generated source labels visible in the gallery captions, and do not claim those images document real Vibes performances. Keep original files in `pictures/` unchanged. Use `next/image`, lazy loading, responsive layout, and optimized WebP copies under `public/images/events/`.
+First inspect every image and identify whether it is an approved real photo of Mr Ofure's work, a stock photo, or AI-generated. Use the image set the user explicitly approves. Disclose stock and AI-generated content in the gallery introduction, and do not claim those images document real Vibes performances. Keep original files in `pictures/` unchanged. Use `next/image`, lazy loading, responsive layout, and optimized WebP copies under `public/images/events/`.
 
 **For real event photos, prepare them first:**
 1. Choose 8 to 12 clear photos from weddings, birthdays and parties. Use only photos Mr Ofure agrees to show.
@@ -55,7 +55,7 @@ First inspect every image and identify whether it is an approved real photo of M
 4. Put them in `public/images/events/`.
 
 ```
-Review the image files already in the project. Keep the originals unchanged. Use the image set the user approved and add optimized WebP copies under public/images/events/. Show them in the responsive "Past events" gallery with next/image and lazy loading. Add a short event caption and keep a visible source label for stock or AI-generated files; do not imply those images document a real Vibes Entertainment performance. Update this prompt and the Phase 5 checklist to match the approved images actually available. Do this only, test it, report changed files and how to check it, then stop.
+Review the image files already in the project. Keep the originals unchanged. Use the image set the user approved and add optimized WebP copies under public/images/events/. Show them in the responsive "Past events" gallery with next/image and lazy loading. Add a short caption to each image and disclose stock or AI-generated content in the gallery introduction; do not imply those images document a real Vibes Entertainment performance. Update this prompt and the Phase 5 checklist to match the approved images actually available. Do this only, test it, report changed files and how to check it, then stop.
 ```
 
 **Videos of his real events:** do not put them in the project. Upload to YouTube or Instagram and link to them:

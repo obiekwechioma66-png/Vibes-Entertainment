@@ -1,4 +1,5 @@
 import BookingForm from "./booking-form";
+import { ArrowLeft } from "lucide-react";
 
 export const metadata = {
   title: "Request a booking | Vibes Entertainment",
@@ -13,7 +14,7 @@ export default function BookingPage() {
           <span className="brand-mark">V</span>
           <span>VIBES <b>ENTERTAINMENT</b></span>
         </a>
-        <a className="text-link" href="/">← Back to home</a>
+        <a className="text-link" href="/"><ArrowLeft size={16} aria-hidden="true" /> Back to home</a>
       </header>
 
       <section className="booking-shell">

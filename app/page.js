@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import Image from "next/image";
 import HeroRecord from "./hero-record";
+import { ArrowDown, ArrowUp, ArrowUpRight, Disc3, MapPin, Mic2, Music2, Plus, Speaker } from "lucide-react";
 
 const services = [
   {
@@ -42,6 +43,11 @@ const faqs = [
   },
 ];
 
+function ServiceIcon({ number }) {
+  const Icon = number === "02" ? Mic2 : number === "03" ? Disc3 : Music2;
+  return <Icon className="service-icon" size={29} strokeWidth={1.5} aria-hidden="true" />;
+}
+
 function getEventImages() {
   const directory = path.join(process.cwd(), "public", "images", "events");
   try {
@@ -76,7 +82,7 @@ function EventGallery() {
           ))
         : placeholders.map((caption, index) => (
             <div className={`event-placeholder event-placeholder-${index + 1}`} key={caption}>
-              <span className="placeholder-mark">✳</span>
+              <Disc3 className="placeholder-mark" size={25} strokeWidth={1.5} aria-hidden="true" />
               <span>{caption}</span>
             </div>
           ))}
@@ -98,7 +104,7 @@ export default function Home() {
           <a href="#faq">FAQs</a>
         </nav>
         <a className="button button-small button-outline" href="/book">
-          Book now <span aria-hidden="true">↗</span>
+          Book now <ArrowUpRight size={17} aria-hidden="true" />
         </a>
       </header>
 
@@ -110,17 +116,17 @@ export default function Home() {
             DJ and MC for weddings, birthdays and parties. Let&apos;s make your celebration feel like you.
           </p>
           <div className="hero-actions">
-            <a className="button button-gold" href="/book">Request a booking <span aria-hidden="true">↗</span></a>
-            <a className="text-link" href="#services">Explore what we do <span aria-hidden="true">↓</span></a>
+            <a className="button button-gold" href="/book">Request a booking <ArrowUpRight size={18} aria-hidden="true" /></a>
+            <a className="text-link" href="#services">Explore what we do <ArrowDown size={16} aria-hidden="true" /></a>
           </div>
-          <p className="hero-location"><span className="location-dot" /> Uselu, Benin City</p>
+          <p className="hero-location"><MapPin size={15} aria-hidden="true" /> Uselu, Benin City</p>
         </div>
         <div className="hero-art"><HeroRecord /></div>
         <div className="hero-index" aria-hidden="true">V.E. / 001</div>
       </section>
 
       <div className="ticker" aria-label="Vibes Entertainment services">
-        <div className="ticker-track"><span>GOOD TIMES, WELL PLAYED</span><b>✳</b><span>DJ · MC · SOUND</span><b>✳</b><span>MADE FOR YOUR MOMENT</span><b>✳</b><span>GOOD TIMES, WELL PLAYED</span><b>✳</b><span>DJ · MC · SOUND</span></div>
+        <div className="ticker-track"><span>GOOD TIMES, WELL PLAYED</span><b><Disc3 size={17} aria-hidden="true" /></b><span>DJ · MC · SOUND</span><b><Disc3 size={17} aria-hidden="true" /></b><span>MADE FOR YOUR MOMENT</span><b><Disc3 size={17} aria-hidden="true" /></b><span>GOOD TIMES, WELL PLAYED</span><b><Disc3 size={17} aria-hidden="true" /></b><span>DJ · MC · SOUND</span></div>
       </div>
 
       <section className="section-shell section-block" id="services">
@@ -132,17 +138,17 @@ export default function Home() {
           {services.map((service) => (
             <article className="service-card" key={service.number}>
               <span className="card-number">{service.number} / 03</span>
-              <span className="service-icon" aria-hidden="true">{service.number === "02" ? "◉" : "♫"}</span>
+              <ServiceIcon number={service.number} />
               <h3>{service.title}</h3>
               <p>{service.description}</p>
-              <a href="/book" aria-label={`Request ${service.title}`}>↗</a>
+              <a href="/book" aria-label={`Request ${service.title}`}><ArrowUpRight size={18} aria-hidden="true" /></a>
             </article>
           ))}
           <article className="rental-card">
             <span className="rental-label">THE EXTRAS</span>
-            <div><span className="rental-icon" aria-hidden="true">◖)))</span><h3>Need sound?</h3></div>
+            <div><Speaker className="rental-icon" size={24} strokeWidth={1.6} aria-hidden="true" /><h3>Need sound?</h3></div>
             <p>Sound equipment is sometimes available to rent. Add it to your enquiry.</p>
-            <a className="rental-link" href="/book">Ask about sound <span aria-hidden="true">↗</span></a>
+            <a className="rental-link" href="/book">Ask about sound <ArrowUpRight size={15} aria-hidden="true" /></a>
           </article>
         </div>
       </section>
@@ -170,9 +176,9 @@ export default function Home() {
       </section>
 
       <section className="music-banner section-shell">
-        <div className="music-note" aria-hidden="true">♫</div>
+        <span className="music-note"><Music2 size={34} strokeWidth={1.5} aria-hidden="true" /></span>
         <div><p className="eyebrow">YOUR MOMENT, YOUR MUSIC</p><h2>Choose your <em>entrance song.</em></h2><p>Your music choices help Mr Ofure plan. He will confirm the final list with you.</p></div>
-        <a className="button button-dark" href="/book">Add your music requests <span aria-hidden="true">↗</span></a>
+        <a className="button button-dark" href="/book">Add your music requests <ArrowUpRight size={18} aria-hidden="true" /></a>
       </section>
 
       <section className="faq-section" id="faq">
@@ -181,7 +187,7 @@ export default function Home() {
           <div className="faq-list">
             {faqs.map((faq, index) => (
               <details className="faq-item" key={faq.question} open={index === 0}>
-                <summary><span>{faq.question}</span><span className="faq-toggle" aria-hidden="true">+</span></summary>
+                <summary><span>{faq.question}</span><Plus className="faq-toggle" size={18} aria-hidden="true" /></summary>
                 <p>{faq.answer}</p>
               </details>
             ))}
@@ -192,12 +198,12 @@ export default function Home() {
       <footer className="site-footer section-shell">
         <div className="footer-top">
           <div><a className="brand footer-brand" href="#top"><span className="brand-mark">V</span><span>VIBES <b>ENTERTAINMENT</b></span></a><p>Good music. Great moments.</p></div>
-          <div className="footer-contact"><span className="eyebrow">LET&apos;S MAKE A MOMENT</span><a href="/book">Request a booking ↗</a></div>
+          <div className="footer-contact"><span className="eyebrow">LET&apos;S MAKE A MOMENT</span><a href="/book">Request a booking <ArrowUpRight size={17} aria-hidden="true" /></a></div>
         </div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} Vibes Entertainment</span>
           <div><span>[Phone]</span><span>[Email]</span><span>[WhatsApp link]</span><span>Uselu, Benin City</span></div>
-          <a href="#top">Back to top ↑</a>
+          <a href="#top">Back to top <ArrowUp size={16} aria-hidden="true" /></a>
         </div>
       </footer>
     </main>

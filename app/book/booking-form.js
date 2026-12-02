@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ArrowUpRight } from "lucide-react";
 
 const requiredFields = [
   ["fullName", "Please enter your full name."],
@@ -144,7 +145,7 @@ export default function BookingForm() {
 
       <div className="form-submit-area">
         <p>Your date is only confirmed by Mr Ofure after the deposit is paid.</p>
-        <button className="button button-gold" type="submit">Send request <span aria-hidden="true">↗</span></button>
+        <button className="button button-gold" type="submit">Send request <ArrowUpRight size={18} aria-hidden="true" /></button>
         <span className="required-note">* Required fields</span>
       </div>
     </form>

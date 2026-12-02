@@ -1,5 +1,3 @@
-import fs from "node:fs";
-import path from "node:path";
 import Image from "next/image";
 import HeroRecord from "./hero-record";
 import { ArrowDown, ArrowUp, ArrowUpRight, Disc3, MapPin, Mic2, Music2, Plus, Speaker } from "lucide-react";
@@ -48,44 +46,58 @@ function ServiceIcon({ number }) {
   return <Icon className="service-icon" size={29} strokeWidth={1.5} aria-hidden="true" />;
 }
 
-function getEventImages() {
-  const directory = path.join(process.cwd(), "public", "images", "events");
-  try {
-    return fs
-      .readdirSync(directory, { withFileTypes: true })
-      .filter((entry) => entry.isFile() && /\.(avif|gif|jpe?g|png|webp)$/i.test(entry.name))
-      .map((entry) => entry.name);
-  } catch {
-    return [];
-  }
-}
+const eventImages = [
+  {
+    file: "dancefloor-reference.webp",
+    title: "Live dancefloor",
+    source: "Stock reference",
+    alt: "Crowd enjoying a dancefloor beneath bright stage lights.",
+  },
+  {
+    file: "wedding-reference.webp",
+    title: "Wedding celebration",
+    source: "Stock reference",
+    alt: "Newly married couple sharing a moment during their wedding celebration.",
+  },
+  {
+    file: "party-reference.webp",
+    title: "Party celebration",
+    source: "Stock reference",
+    alt: "Guests celebrating together at a lively party.",
+  },
+  {
+    file: "dj-concept-ai.webp",
+    title: "DJ set concept",
+    source: "AI-generated illustration",
+    alt: "AI-generated illustration of a DJ performing at a club.",
+  },
+  {
+    file: "mc-concept-ai.webp",
+    title: "MC concept",
+    source: "AI-generated illustration",
+    alt: "AI-generated illustration of an event host speaking on stage.",
+  },
+];
 
 function EventGallery() {
-  const images = getEventImages();
-  const placeholders = ["A moment to remember", "Made for the dancefloor", "Your celebration, your vibe"];
-
   return (
     <div className="event-grid">
-      {images.length > 0
-        ? images.map((image, index) => (
-            <figure className="event-photo" key={image}>
-              <Image
-                src={`/images/events/${image}`}
-                alt={`Vibes Entertainment event ${index + 1}`}
-                width={720}
-                height={540}
-                loading="lazy"
-                sizes="(max-width: 700px) 90vw, (max-width: 1000px) 45vw, 30vw"
-              />
-              <figcaption>Event highlight</figcaption>
-            </figure>
-          ))
-        : placeholders.map((caption, index) => (
-            <div className={`event-placeholder event-placeholder-${index + 1}`} key={caption}>
-              <Disc3 className="placeholder-mark" size={25} strokeWidth={1.5} aria-hidden="true" />
-              <span>{caption}</span>
-            </div>
-          ))}
+      {eventImages.map((image) => (
+        <figure className="event-photo" key={image.file}>
+          <Image
+            src={`/images/events/${image.file}`}
+            alt={image.alt}
+            width={1400}
+            height={1000}
+            loading="lazy"
+            sizes="(max-width: 700px) 90vw, (max-width: 1000px) 45vw, 30vw"
+          />
+          <figcaption>
+            <strong>{image.title}</strong>
+            <span>{image.source}</span>
+          </figcaption>
+        </figure>
+      ))}
     </div>
   );
 }
@@ -100,7 +112,7 @@ export default function Home() {
         </a>
         <nav className="desktop-nav" aria-label="Main navigation">
           <a href="#services">Services</a>
-          <a href="#events">Past events</a>
+          <a href="#events">Event inspiration</a>
           <a href="#faq">FAQs</a>
         </nav>
         <a className="button button-small button-outline" href="/book">
@@ -156,8 +168,8 @@ export default function Home() {
       <section className="events-section" id="events">
         <div className="section-shell section-block">
           <div className="section-heading events-heading">
-            <div><p className="eyebrow">A FEELING, NOT JUST A PLAYLIST</p><h2>Past <em>events.</em></h2></div>
-            <p>A little glimpse of the moments made for the dancefloor.</p>
+            <div><p className="eyebrow">VISUAL REFERENCES</p><h2>Imagine the <em>moment.</em></h2></div>
+            <p>Stock photos and AI concepts for inspiration, clearly labelled and not presented as Vibes event photos.</p>
           </div>
           <EventGallery />
         </div>

@@ -44,16 +44,18 @@ Make it responsive: on phones the hero stacks and the record sits below the text
 
 ---
 
-## Step 1B: Add Mr Ofure's photos (after Step 1 works)
+## Step 1B: Integrate event images (after Step 1 works)
 
-**Prepare the photos first:**
+First inspect every image and identify whether it is an approved real photo of Mr Ofure's work, a stock photo, or AI-generated. Never describe stock or AI-generated images as Vibes Entertainment's past events. If using them as visual references, put them in a clearly labelled "Event inspiration" gallery with captions identifying stock or AI-generated content. Keep original files in `pictures/` unchanged. Only approved real event photos belong in the "Past events" gallery.
+
+**For real event photos, prepare them first:**
 1. Choose 8 to 12 clear photos from weddings, birthdays and parties. Use only photos Mr Ofure agrees to show.
 2. Go to squoosh.app, convert each to **WebP**, and aim for under about 300 KB.
 3. Name them with small letters and no spaces: `wedding-1.webp`, `birthday-1.webp`, `party-1.webp`.
 4. Put them in `public/images/events/`.
 
 ```
-I added photos to public/images/events/. Update the Past events section to show them in a grid with next/image and lazy loading. Add a short caption to each (Wedding, Birthday, Party). Keep the layout responsive. Do this only, then stop.
+Review the image files already in the project. Keep the originals unchanged. Add optimized WebP copies under public/images/events/ and show them with next/image and lazy loading in a responsive gallery. Use approved real photos of Mr Ofure's work in "Past events" with short captions (Wedding, Birthday, Party). Put stock or AI-generated images in a separate, clearly labelled "Event inspiration" gallery and identify their source type in each caption. Never imply that an illustrative image shows a real Vibes Entertainment event. Update this prompt and the Phase 5 checklist to match the images actually available. Do this only, test it, report changed files and how to check it, then stop.
 ```
 
 **Videos of his real events:** do not put them in the project. Upload to YouTube or Instagram and link to them:

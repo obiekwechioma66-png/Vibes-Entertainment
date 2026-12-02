@@ -232,6 +232,7 @@ Capstone, Card 37 (DJ & MC Services). Client: Mr Ofure Egharevba (DJ Ofu), Uselu
 - Show them in the Past events grid with captions (Wedding, Birthday, Party), lazy loaded
 - Videos of real events: link to YouTube or Instagram, do not upload them to the project
 - Photos can be added later: add the files, repeat the Step 1B prompt, push to GitHub
+- Current `pictures/` contents were reviewed: three Pexels stock images and two Gemini-generated illustrations. They are integrated as explicitly labelled visual references, not as proof of Vibes Entertainment events. Step 1B remains open until approved real event photos are supplied.
 
 **Prompts:** see Step 1B in `codex-prompts.md`.
 
@@ -264,7 +265,7 @@ Change `[ ]` to `[x]` when a step is finished and tested.
 | 2. Client brief | Done (approved 30-11-2026) |
 | 3. Plan website and chatbot | Done |
 | 4. Design | Done (approved) |
-| 5. Build the website | Next |
+| 5. Build the website | In progress |
 | 6. Build the chatbot | Not started |
 | 7. Put it online | Not started |
 | 8. Test and present | Not started |

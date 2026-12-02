@@ -249,7 +249,7 @@ Change `[ ]` to `[x]` when a step is finished and tested.
 - [x] Step 1B: User-approved photos added to the introduction and Past events gallery
 - [x] Step 2: Booking form with music section
 - [x] Step 3: Supabase saving requests, URGENT flag
-- [ ] Step 4: Private page for Mr Ofure (login, list, details, status)
+- [x] Step 4: Private page for Mr Ofure (login, list, details, status; create the admin user using `supabase/ADMIN_SETUP.md`)
 - [x] Step 5: 3D gold record in the hero
 - [ ] Step 6: Vibes Assistant chatbot
 - [x] Step 7: GitHub and Vercel, website online

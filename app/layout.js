@@ -1,6 +1,7 @@
 import "@fontsource-variable/dm-sans";
 import "@fontsource-variable/syne";
 import "./globals.css";
+import BotpressWebchat from "./botpress-webchat";
 
 export const metadata = {
   title: "Vibes Entertainment | DJ & MC for Your Event",
@@ -11,7 +12,10 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        {children}
+        <BotpressWebchat />
+      </body>
     </html>
   );
 }

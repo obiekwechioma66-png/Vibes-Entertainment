@@ -251,7 +251,7 @@ Change `[ ]` to `[x]` when a step is finished and tested.
 - [x] Step 3: Supabase saving requests, URGENT flag
 - [x] Step 4: Private page for Mr Ofure (login, list, details, status; create the admin user using `supabase/ADMIN_SETUP.md`)
 - [x] Step 5: 3D gold record in the hero
-- [ ] Step 6: Vibes Assistant chatbot
+- [ ] Step 6: Vibes Assistant chatbot (site launcher scaffold added; Botpress bot/configuration still pending)
 - [x] Step 7: GitHub and Vercel, website online
 - [ ] Final checks passed
 
@@ -266,6 +266,6 @@ Change `[ ]` to `[x]` when a step is finished and tested.
 | 3. Plan website and chatbot | Done |
 | 4. Design | Done (approved) |
 | 5. Build the website | In progress |
-| 6. Build the chatbot | Not started |
+| 6. Build the chatbot | In progress (Botpress bot/configuration pending) |
 | 7. Put it online | Done |
 | 8. Test and present | Not started |

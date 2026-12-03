@@ -1,66 +1,41 @@
 "use client";
 
 import Script from "next/script";
-import { usePathname } from "next/navigation";
-import { useState } from "react";
-import { MessageCircle } from "lucide-react";
 
-const injectScriptUrl = "https://cdn.botpress.cloud/webchat/v3.3/inject.js";
-const configScriptUrl = process.env.NEXT_PUBLIC_BOTPRESS_CONFIG_URL;
+const botpressBaseUrl = "https://vdk-viber-runtime-prod.bot.botpress.host";
+const botpressBotId = "e9d565d8-1d1d-407c-a343-0cb9cb886f35";
+const botpressConfigUrl = `${botpressBaseUrl}/edge/bots/${botpressBotId}/config`;
 
-function isBotpressConfigUrl(value) {
-  if (!value) return false;
+function mountBotpressWebchat() {
+  if (window.__vibesBotpressMounted || !window.VdkEdgeWebchat) return;
 
-  try {
-    return new URL(value).origin === "https://files.bpcontent.cloud";
-  } catch {
-    return false;
-  }
-}
-
-function loadBotpressConfig(onInitialized) {
-  if (!isBotpressConfigUrl(configScriptUrl) || !window.botpress) return;
-  if (document.getElementById("vibes-botpress-config")) {
-    onInitialized();
-    return;
-  }
-
-  window.botpress.on("webchat:initialized", onInitialized);
-
-  const script = document.createElement("script");
-  script.id = "vibes-botpress-config";
-  script.src = configScriptUrl;
-  script.async = true;
-  document.body.appendChild(script);
+  window.__vibesBotpressMounted = true;
+  fetch(botpressConfigUrl)
+    .then((response) => {
+      if (!response.ok) throw new Error(`Botpress config request failed (${response.status})`);
+      return response.json();
+    })
+    .then(({ webchat }) => {
+      window.VdkEdgeWebchat.mount({
+        ...webchat,
+        mode: "bubble",
+        baseUrl: botpressBaseUrl,
+        botId: botpressBotId,
+      });
+    })
+    .catch((error) => {
+      window.__vibesBotpressMounted = false;
+      console.error("Vibes Assistant could not be loaded.", error);
+    });
 }
 
 export default function BotpressWebchat() {
-  const pathname = usePathname();
-  const [isReady, setIsReady] = useState(false);
-
-  if (pathname?.startsWith("/admin") || !isBotpressConfigUrl(configScriptUrl)) {
-    return null;
-  }
-
   return (
-    <>
-      <Script
-        id="vibes-botpress-inject"
-        src={injectScriptUrl}
-        strategy="lazyOnload"
-        onReady={() => loadBotpressConfig(() => setIsReady(true))}
-      />
-      <button
-        id="bp-toggle-chat"
-        className="vibes-assistant-toggle"
-        type="button"
-        aria-label="Ask Vibes Assistant"
-        disabled={!isReady}
-        aria-disabled={!isReady}
-      >
-        <MessageCircle size={21} strokeWidth={1.8} aria-hidden="true" />
-        <span>Ask Vibes Assistant</span>
-      </button>
-    </>
+    <Script
+      id="vibes-botpress-webchat"
+      src={`${botpressBaseUrl}/edge/webchat.js`}
+      strategy="afterInteractive"
+      onReady={mountBotpressWebchat}
+    />
   );
 }

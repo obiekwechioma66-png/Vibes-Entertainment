@@ -33,10 +33,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .button:hover { transform: translateY(-2px); }
 .button-small { min-height: 42px; padding-inline: 17px; font-size: 11px; }
 .button-outline { border: 1px solid #ffffff29; }
-.vibes-assistant-toggle { position: fixed; right: 24px; bottom: 24px; z-index: 40; display: inline-flex; min-height: 56px; align-items: center; justify-content: center; gap: 11px; padding: 0 19px; border: 1px solid #f0d98a; border-radius: 999px; color: #0b0b0f; background: var(--gold); box-shadow: 0 10px 34px #0008; font: 700 14px var(--font-body); cursor: pointer; transition: transform .2s ease, background .2s ease; }
-.vibes-assistant-toggle:hover { transform: translateY(-2px); background: var(--gold-soft); }
-.vibes-assistant-toggle:disabled { cursor: wait; opacity: .72; }
-.vibes-assistant-toggle:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.vdk-edge { --webchat-color-accent: #d4af37; --webchat-color-primary: #d4af37; }
 .button-outline:hover { border-color: var(--gold); color: var(--gold-soft); }
 .button-gold { color: #14120a; background: var(--gold); }
 .button-gold:hover { background: var(--gold-soft); }
@@ -157,8 +154,6 @@ h2 { margin-bottom: 0; font-size: clamp(34px, 4.3vw, 54px); letter-spacing: -.06
   .music-note { flex-basis: 60px; height: 60px; }
 }
 @media (max-width: 700px) {
-  .vibes-assistant-toggle { right: 18px; bottom: 18px; width: 56px; min-height: 56px; padding: 0; }
-  .vibes-assistant-toggle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
   .section-shell, .site-header { width: calc(100% - 40px); }
   .site-header { height: 72px; }
   .desktop-nav { display: none; }
@@ -374,6 +369,7 @@ h2 { margin-bottom: 0; font-size: clamp(34px, 4.3vw, 54px); letter-spacing: -.06
 }
 
 @media (max-width: 700px) {
+  .booking-shell { padding-bottom: calc(170px + env(safe-area-inset-bottom)); }
   .booking-header { width: calc(100% - 40px); }
   .booking-shell { padding-top: 53px; }
   .booking-intro { margin-bottom: 34px; }

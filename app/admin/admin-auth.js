@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, LogOut, ShieldCheck } from "lucide-react";
+import Link from "next/link";
 import { getSupabaseClient } from "../../lib/supabase";
 
 export function useAdminAccess() {
@@ -77,6 +78,10 @@ export function AdminFrame({ children, user }) {
           <button className="admin-logout" type="button" onClick={signOut}><LogOut size={17} aria-hidden="true" /> Log out</button>
         </div>
       </header>
+      <nav className="admin-tabs" aria-label="Admin sections">
+        <Link href="/admin">Booking requests</Link>
+        <Link href="/admin/messages">Messages</Link>
+      </nav>
       {children}
       <footer className="admin-footer">VIBES ENTERTAINMENT <span>·</span> PRIVATE ADMIN</footer>
     </div>

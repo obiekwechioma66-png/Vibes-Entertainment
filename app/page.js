@@ -114,6 +114,7 @@ export default function Home() {
           <a href="#services">Services</a>
           <a href="#events">Past events</a>
           <a href="#faq">FAQs</a>
+          <a href="/contact">Contact</a>
         </nav>
         <a className="button button-small button-outline" href="/book">
           Book now <ArrowUpRight size={17} aria-hidden="true" />
@@ -230,7 +231,7 @@ export default function Home() {
       <footer className="site-footer section-shell">
         <div className="footer-top">
           <div><a className="brand footer-brand" href="#top"><span className="brand-mark">V</span><span>VIBES <b>ENTERTAINMENT</b></span></a><p>Good music. Great moments.</p></div>
-          <div className="footer-contact"><span className="eyebrow">LET&apos;S MAKE A MOMENT</span><a href="/book">Request a booking <ArrowUpRight size={17} aria-hidden="true" /></a></div>
+          <div className="footer-contact"><span className="eyebrow">LET&apos;S MAKE A MOMENT</span><a href="/book">Request a booking <ArrowUpRight size={17} aria-hidden="true" /></a><a href="/contact">Contact Mr Ofure <ArrowUpRight size={17} aria-hidden="true" /></a></div>
         </div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} Vibes Entertainment</span>

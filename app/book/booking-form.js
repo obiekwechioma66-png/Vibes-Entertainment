@@ -51,7 +51,7 @@ export default function BookingForm() {
     );
 
     try {
-      const { error } = await supabase.from("booking_requests").insert({
+      const booking = {
         full_name: String(formData.get("fullName") ?? "").trim(),
         phone: String(formData.get("phone") ?? "").trim(),
         event_type: String(formData.get("eventType") ?? ""),
@@ -65,9 +65,15 @@ export default function BookingForm() {
         do_not_play: String(formData.get("doNotPlay") ?? "").trim(),
         music_styles: formData.getAll("musicStyles").map(String),
         is_urgent: daysUntilEvent < 7,
-      });
+      };
+      const { data: requestId, error } = await supabase.rpc("submit_booking_request", { p_request: booking });
 
       if (error) throw error;
+      await fetch("/api/booking-notification", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...booking, request_id: requestId }),
+      }).catch(() => {});
       window.location.assign("/book/thanks");
     } catch {
       setSubmitError("We couldn’t send your request. Please try again in a little while.");
@@ -160,7 +166,7 @@ export default function BookingForm() {
       </div>
 
       <div className="form-section music-form-section">
-        <div className="form-section-heading"><span>02</span><div><h2>Your music</h2><p>Your music choices help Mr Ofure plan. He will confirm the final list with you.</p></div></div>
+        <div className="form-section-heading"><span>02</span><div><h2>Your music <span className="optional-label">Optional</span></h2><p>Share any music requests you have. You can leave this section blank. Your choices help Mr Ofure plan; he will confirm the final list with you.</p></div></div>
 
         <div className="form-field">
           <label htmlFor="entranceSong">Entrance song</label>

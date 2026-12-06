@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 
 function FlatRecord() {
   return (
-    <div className="vinyl-wrap" aria-label="Gold vinyl record" role="img">
+    <div className="vinyl-wrap" aria-label="Spinning gold vinyl record" role="img">
       <div className="vinyl-shadow" />
       <div className="vinyl-record">
         <div className="vinyl-groove groove-one" />
@@ -22,7 +22,7 @@ function FlatRecord() {
   );
 }
 
-const ThreeRecord = dynamic(() => import("./three-record"), {
+const ThreeRecord = dynamic(() => import("./three-record").catch(() => ({ default: FlatRecord })), {
   ssr: false,
   loading: () => <FlatRecord />,
 });

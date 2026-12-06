@@ -122,6 +122,15 @@ export default function Home() {
       </header>
 
       <section className="hero section-shell" id="top">
+        <div className="hero-atmosphere" aria-hidden="true">
+          <span className="hero-spotlight spotlight-one" />
+          <span className="hero-spotlight spotlight-two" />
+          <span className="hero-sparkle sparkle-a" />
+          <span className="hero-sparkle sparkle-b" />
+          <span className="hero-sparkle sparkle-c" />
+          <span className="hero-sparkle sparkle-d" />
+          <span className="hero-sparkle sparkle-e" />
+        </div>
         <div className="hero-copy">
           <p className="eyebrow"><span className="eyebrow-line" /> GOOD MUSIC. GREAT MOMENTS.</p>
           <h1>Your event.<br /><em>Our vibe.</em></h1>

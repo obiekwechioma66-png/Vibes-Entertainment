@@ -2,6 +2,7 @@ import "@fontsource-variable/dm-sans";
 import "@fontsource-variable/syne";
 import "./globals.css";
 import BotpressWebchat from "./botpress-webchat";
+import SiteIntro from "./site-intro";
 
 export const metadata = {
   title: "Vibes Entertainment | DJ & MC for Your Event",
@@ -19,6 +20,7 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body>
+        <SiteIntro />
         {children}
         <BotpressWebchat />
       </body>

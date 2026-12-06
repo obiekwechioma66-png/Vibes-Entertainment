@@ -7,6 +7,9 @@ function FlatRecord() {
   return (
     <div className="vinyl-wrap" aria-label="Spinning gold vinyl record" role="img">
       <div className="vinyl-shadow" />
+      <span className="vinyl-orbit-ring orbit-ring-one" aria-hidden="true" />
+      <span className="vinyl-orbit-ring orbit-ring-two" aria-hidden="true" />
+      <span className="vinyl-orbit-ring orbit-ring-three" aria-hidden="true" />
       <div className="vinyl-record">
         <div className="vinyl-groove groove-one" />
         <div className="vinyl-groove groove-two" />

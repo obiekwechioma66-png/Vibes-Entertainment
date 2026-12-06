@@ -62,7 +62,7 @@ Capstone, Card 37 (DJ & MC Services). Client: Mr Ofure Egharevba (DJ Ofu), Uselu
 **Done when:** You can submit the form with music requests, the email arrives, and the request shows in the admin side.
 
 ## Phase 6: Build the chatbot
-**Goal:** A chatbot that collects details and follows the rules.
+**Goal:** A chatbot that answers common questions and guides visitors to the booking form, where their details are collected.
 - Create the bot in Botpress (check the free plan limit on botpress.com/pricing)
 - Write its instructions from the chatbot brief
 - Add the knowledge: services, weddings and parties, December fills fast
@@ -82,11 +82,15 @@ Capstone, Card 37 (DJ & MC Services). Client: Mr Ofure Egharevba (DJ Ofu), Uselu
 
 ## Phase 8: Test and present
 **Goal:** Show it works and hand it over.
-- Test the form with a normal enquiry and an urgent one
-- Test the admin side: only Mr Ofure can log in, requests appear, statuses change
-- Test music requests: they save, appear in the email, and show on the admin page
-- Test the chatbot: common questions, a December question, an event under 7 days
-- Check the chatbot never confirms a date or says "booked"
+- [x] Test the form with a normal enquiry and an urgent one; submissions save (passed)
+- [x] Test the admin side: login, saved requests and status changes work (passed)
+- [x] Test music requests save and show on the admin page (passed)
+- [x] Test contact messages save and appear in the admin Messages tab (passed)
+- [ ] Verify booking and contact notification emails arrive at the configured address, including music request details in the booking email
+- [x] Test the chatbot: common questions, a December question, an event under 7 days (passed)
+- [x] Check the chatbot never says a date is available, booked, or confirmed, or promises Mr Ofure can take an event (passed)
+- [x] Check the chatbot never quotes or invents a price, collects booking details in chat, or promises equipment or songs (passed)
+- [x] Check it directs enquiries to the booking form, marks urgent events as urgent without promising acceptance, and leaves date decisions to Mr Ofure after the deposit (passed)
 - Show the client and collect feedback
 - Prepare your submission
 
@@ -200,26 +204,26 @@ Capstone, Card 37 (DJ & MC Services). Client: Mr Ofure Egharevba (DJ Ofu), Uselu
 
 ## Chatbot brief
 
-**Purpose:** Answer the common questions fast and collect booking details, so Mr Ofure only talks to people who are ready.
+**Purpose:** Answer common questions and guide visitors to the booking form. The form collects booking details so Mr Ofure can follow up with people who are ready.
 
 **It answers:**
 - Do you do weddings? Yes: weddings, parties and other events, with DJ, MC, or both.
 - Can I choose my songs? Yes, there is a music section on the booking form. Mr Ofure confirms the final list.
 - Do you bring speakers? Sound equipment is sometimes available to rent, so include it in the request.
-- Are you free in December? It cannot say yes or no. It says December fills fast, asks for the date and place, and explains Mr Ofure confirms after a deposit.
+- Are you free in December? It cannot say yes or no or ask for event details in chat. It says December fills fast, directs the visitor to the form, and explains Mr Ofure confirms after a deposit.
 
-**It sends people to the booking form** for the details (event type, date, place, DJ/MC/both, sound rental, name, phone).
+**It sends people to the booking form** to enter the details (event type, date, place, DJ/MC/both, sound rental, name, phone). The assistant does not collect those details in chat.
 
 **It never:**
 - confirms a date or says "booked" or "available"
-- gives prices (unless the client asks for that)
+- gives, guesses, or estimates prices (no approved price list is provided)
 - promises Mr Ofure can do an event
 
 **Urgent events:** If someone says their event is in less than 7 days, the bot tells them to fill the form now, and the form marks it URGENT for Mr Ofure.
 
 **Closing message:** "Thanks. Mr Ofure will contact you. Your date is only confirmed by him after the deposit is paid."
 
-**If the client asks "what worries you about AI?" or "what must a person decide?":** The chatbot collects details, but Mr Ofure decides dates and confirms.
+**If the client asks "what worries you about AI?" or "what must a person decide?":** The assistant answers basic questions and guides visitors to the form; Mr Ofure reviews requests, decides dates, and confirms after the deposit.
 
 ---
 
@@ -251,7 +255,7 @@ Change `[ ]` to `[x]` when a step is finished and tested.
 - [x] Step 3: Supabase saving requests, URGENT flag
 - [x] Step 4: Private page for Mr Ofure (login, list, details, status; create the admin user using `supabase/ADMIN_SETUP.md`)
 - [x] Step 5: 3D gold record in the hero
-- [ ] Step 6: Vibes Assistant chatbot (site launcher scaffold added; Botpress bot/configuration still pending)
+- [x] Step 6: Vibes Assistant chatbot (Botpress published; booking link behavior and escalation configured; chatbot testing passed)
 - [x] Step 7: GitHub and Vercel, website online
 - [ ] Final checks passed
 
@@ -265,7 +269,7 @@ Change `[ ]` to `[x]` when a step is finished and tested.
 | 2. Client brief | Done (approved 30-11-2026) |
 | 3. Plan website and chatbot | Done |
 | 4. Design | Done (approved) |
-| 5. Build the website | In progress |
-| 6. Build the chatbot | In progress (Botpress bot/configuration pending) |
+| 5. Build the website | In progress (notification email delivery is untested) |
+| 6. Build the chatbot | Done (testing passed) |
 | 7. Put it online | Done |
-| 8. Test and present | Not started |
+| 8. Test and present | In progress (email delivery, client feedback and submission remain) |

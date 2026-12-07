@@ -248,7 +248,7 @@ Capstone, Card 37 (DJ & MC Services). Client: Mr Ofure Egharevba (DJ Ofu), Uselu
 
 Change `[ ]` to `[x]` when a step is finished and tested.
 
-- [ ] Step 0: AGENTS.md added to the project folder
+- [x] Step 0: AGENTS.md added to the project folder
 - [x] Step 1: Project setup and landing page
 - [x] Step 1B: User-approved photos added to the introduction and Past events gallery
 - [x] Step 2: Booking form with music section

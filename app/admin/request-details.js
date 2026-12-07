@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { ArrowLeft, MessageCircle, Phone, Save } from "lucide-react";
+import { ArrowLeft, Phone, Save } from "lucide-react";
 import { AdminAccessMessage, AdminFrame, useAdminAccess } from "./admin-auth";
-import { BOOKING_STATUSES, formatEventDate, formatSubmittedDate, getWhatsAppNumber } from "./admin-data";
+import { BOOKING_STATUSES, formatEventDate, formatSubmittedDate } from "./admin-data";
 
 function Detail({ label, children }) {
   return <div className="admin-detail"><dt>{label}</dt><dd>{children || "Not provided"}</dd></div>;
@@ -73,7 +73,6 @@ export default function BookingRequestDetails() {
 
   const phone = request?.phone ?? "";
   const phoneDigits = phone.replace(/[^\d+]/g, "");
-  const whatsappNumber = getWhatsAppNumber(phone);
 
   return (
     <AdminFrame user={access.user}>
@@ -93,7 +92,6 @@ export default function BookingRequestDetails() {
               </div>
               <div className="admin-contact-actions">
                 {phoneDigits && <a className="button button-outline" href={`tel:${phoneDigits}`}><Phone size={17} aria-hidden="true" /> Call</a>}
-                {whatsappNumber && <a className="button button-gold" href={`https://wa.me/${whatsappNumber}`} target="_blank" rel="noreferrer"><MessageCircle size={17} aria-hidden="true" /> WhatsApp</a>}
               </div>
             </div>
 

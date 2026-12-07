@@ -14,10 +14,6 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <head>
-        <link
-          rel="stylesheet"
-          href="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.css"
-        />
       </head>
       <body>
         <SiteIntro />

@@ -244,7 +244,7 @@ export default function Home() {
         </div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} Vibes Entertainment</span>
-          <div><span>[Phone]</span><span>[Email]</span><span>[WhatsApp link]</span><span>Uselu, Benin City</span></div>
+          <div><span>WhatsApp: 0704 400 3353</span><a href="mailto:obiekwechioma66@gmail.com">obiekwechioma66@gmail.com</a><span>Uselu, Benin City</span></div>
           <a href="#top">Back to top <ArrowUp size={16} aria-hidden="true" /></a>
         </div>
       </footer>
